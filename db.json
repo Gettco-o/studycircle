@@ -288,7 +288,8 @@
       "status": "upcoming",
       "accent": "purple",
       "participantIds": [
-        "user-4"
+        "user-4",
+        "user-5"
       ],
       "extraParticipants": 0,
       "dayBadge": "Today"
