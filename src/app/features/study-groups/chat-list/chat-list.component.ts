@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ChatService } from '../../../core/services/chat.service';
 import { StudyGroup, StudyGroupsStore } from '../study-groups.store';
@@ -16,15 +16,18 @@ type ChatListItem = StudyGroup & {
   templateUrl: './chat-list.component.html',
   styleUrl: './chat-list.component.css'
 })
-export class ChatListComponent {
+export class ChatListComponent implements OnInit {
   groups: ChatListItem[] = [];
   loading = true;
   error: string | null = null;
 
   constructor(
     private readonly groupsStore: StudyGroupsStore,
-    private readonly chatService: ChatService
-  ) {
+    private readonly chatService: ChatService,
+    private readonly changeDetector: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
     void this.loadGroups();
   }
 
@@ -54,6 +57,7 @@ export class ChatListComponent {
       this.error = 'Failed to load chat groups. Please try again.';
     } finally {
       this.loading = false;
+      this.changeDetector.markForCheck();
     }
   }
 }

@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { Profile, UserStats } from '../../../core/models';
+import { AuthService } from '../../../core/services/auth.service';
 import { ProfileService } from '../../../core/services/profile.service';
 import { StatsService } from '../../../core/services/stats.service';
 
@@ -15,27 +16,47 @@ export class ProfileComponent implements OnInit {
   profile: Profile | null = null;
   stats: UserStats | null = null;
   loading = true;
+  error: string | null = null;
 
   constructor(
+    private readonly changeDetector: ChangeDetectorRef,
+    private readonly auth: AuthService,
     private readonly profileService: ProfileService,
     private readonly statsService: StatsService
   ) {}
 
   async ngOnInit(): Promise<void> {
     this.loading = true;
+    this.error = null;
 
     try {
-      const [profile, stats] = await Promise.all([
-        this.profileService.getProfile(),
-        this.statsService.getUserStats()
-      ]);
-      this.profile = profile;
-      this.stats = stats;
+      this.profile = await this.profileService.getProfile();
     } catch {
       this.profile = null;
-      this.stats = null;
+      this.error = 'Unable to load your profile right now.';
     } finally {
       this.loading = false;
+      this.changeDetector.markForCheck();
     }
+
+    try {
+      this.stats = await this.statsService.getUserStats();
+    } catch {
+      this.stats = null;
+    } finally {
+      this.changeDetector.markForCheck();
+    }
+  }
+
+  get displayName(): string {
+    return this.profile?.fullName || this.activeUserName || 'StudyCircle User';
+  }
+
+  get activeUserName(): string {
+    return this.auth.getActiveUser()?.fullName ?? '';
+  }
+
+  get academicSummary(): string {
+    return [this.profile?.course, this.profile?.academicLevel].filter(Boolean).join(', ');
   }
 }

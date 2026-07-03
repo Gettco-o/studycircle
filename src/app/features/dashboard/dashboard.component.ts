@@ -1,10 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Profile } from '../../core/models';
 import { ProfileService } from '../../core/services/profile.service';
 import { StatsService } from '../../core/services/stats.service';
 import { UserStats } from '../../core/models';
+import { AuthService } from '../../core/services/auth.service';
 import { StudyGroup, StudyGroupsStore } from '../study-groups/study-groups.store';
 import { SessionsStore, StudySession } from '../sessions/sessions.store';
 
@@ -27,10 +28,12 @@ export class DashboardComponent implements OnInit {
   sessionsError: string | null = null;
 
   constructor(
+    private readonly changeDetector: ChangeDetectorRef,
     private readonly groupsStore: StudyGroupsStore,
     private readonly sessionsStore: SessionsStore,
     private readonly profileService: ProfileService,
-    private readonly statsService: StatsService
+    private readonly statsService: StatsService,
+    private readonly auth: AuthService
   ) {}
 
   async ngOnInit(): Promise<void> {
@@ -41,6 +44,7 @@ export class DashboardComponent implements OnInit {
       this.loadUpcomingSessions(),
       this.loadRecommendedGroups()
     ]);
+    this.changeDetector.markForCheck();
   }
 
   get progressPercent(): number {
@@ -53,6 +57,11 @@ export class DashboardComponent implements OnInit {
 
   get progressDashArray(): string {
     return `${this.progressPercent} ${100 - this.progressPercent}`;
+  }
+
+  get firstName(): string {
+    const fullName = this.profile?.fullName || this.auth.getActiveUser()?.fullName || 'there';
+    return fullName.split(' ')[0];
   }
 
   private async loadProfile(): Promise<void> {
@@ -141,10 +150,7 @@ export class DashboardComponent implements OnInit {
 
   async joinRecommendedGroup(groupId: string): Promise<void> {
     await this.groupsStore.joinGroup(groupId);
-    const joined = this.recommendedGroups.find((group) => group.id === groupId);
-    if (joined) {
-      this.myGroups = [...this.myGroups, joined];
-      this.recommendedGroups = this.recommendedGroups.filter((group) => group.id !== groupId);
-    }
+    await Promise.all([this.loadMyGroups(), this.loadRecommendedGroups()]);
+    this.changeDetector.markForCheck();
   }
 }

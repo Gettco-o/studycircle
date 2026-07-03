@@ -213,6 +213,20 @@
       "groupId": "cs101-study-squad",
       "role": "member",
       "joinedAt": "2026-07-03T09:11:18.348Z"
+    },
+    {
+      "id": "groupMemberships-1783073478628-602",
+      "userId": "user-5",
+      "groupId": "masters-marketing-circle",
+      "role": "member",
+      "joinedAt": "2026-07-03T10:11:18.619Z"
+    },
+    {
+      "id": "groupMemberships-1783073480645-925",
+      "userId": "user-5",
+      "groupId": "python-power-hour",
+      "role": "member",
+      "joinedAt": "2026-07-03T10:11:20.638Z"
     }
   ],
   "studySessions": [
@@ -230,7 +244,8 @@
       "accent": "blue",
       "participantIds": [
         "user-2",
-        "user-3"
+        "user-3",
+        "user-5"
       ],
       "extraParticipants": 2,
       "dayBadge": "Today"
@@ -282,7 +297,8 @@
       "status": "upcoming",
       "accent": "purple",
       "participantIds": [
-        "user-2"
+        "user-2",
+        "user-5"
       ],
       "extraParticipants": 0,
       "dayBadge": "Tomorrow"
@@ -323,6 +339,13 @@
       "senderId": "user-5",
       "text": "hey",
       "createdAt": "2026-07-03T09:21:23.172Z"
+    },
+    {
+      "id": "messages-1783074269988-625",
+      "groupId": "cs101-study-squad",
+      "senderId": "user-5",
+      "text": "ok",
+      "createdAt": "2026-07-03T10:24:29.979Z"
     }
   ],
   "userStats": [

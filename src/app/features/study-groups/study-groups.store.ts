@@ -61,7 +61,7 @@ export class StudyGroupsStore {
   }
 
   async joinGroup(groupId: string): Promise<void> {
-    const userId = this.auth.getUserId();
+    const userId = this.auth.getActiveUserId();
     if (!userId) {
       return;
     }
@@ -139,7 +139,7 @@ export class StudyGroupsStore {
   }
 
   private async getMemberships(): Promise<GroupMembership[]> {
-    const userId = this.auth.getUserId();
+    const userId = this.auth.getActiveUserId();
     if (!userId) {
       return [];
     }

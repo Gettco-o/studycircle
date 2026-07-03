@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../core/services/auth.service';
@@ -17,6 +17,7 @@ export class AppShellComponent implements OnInit {
   profile: Profile | null = null;
 
   constructor(
+    private readonly changeDetector: ChangeDetectorRef,
     private readonly auth: AuthService,
     private readonly profileService: ProfileService
   ) {}
@@ -26,6 +27,8 @@ export class AppShellComponent implements OnInit {
       this.profile = await this.profileService.getProfile();
     } catch {
       this.profile = null;
+    } finally {
+      this.changeDetector.markForCheck();
     }
   }
 

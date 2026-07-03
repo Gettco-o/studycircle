@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ChatService } from '../../../core/services/chat.service';
@@ -13,7 +13,7 @@ import { StudyGroup, StudyGroupsStore } from '../study-groups.store';
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.css'
 })
-export class ChatComponent {
+export class ChatComponent implements OnInit {
   group: StudyGroup | null = null;
   draft = '';
   messages: ChatMessageView[] = [];
@@ -24,8 +24,11 @@ export class ChatComponent {
   constructor(
     private readonly route: ActivatedRoute,
     private readonly groupsStore: StudyGroupsStore,
-    private readonly chatService: ChatService
-  ) {
+    private readonly chatService: ChatService,
+    private readonly changeDetector: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
     void this.loadGroup();
   }
 
@@ -50,6 +53,7 @@ export class ChatComponent {
       this.error = 'Unable to load chat messages.';
     } finally {
       this.loading = false;
+      this.changeDetector.markForCheck();
     }
   }
 
@@ -71,6 +75,7 @@ export class ChatComponent {
       this.error = 'Unable to send message.';
     } finally {
       this.sending = false;
+      this.changeDetector.markForCheck();
     }
   }
 }

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { SessionsStore, StudySession } from '../sessions/sessions.store';
 
@@ -9,13 +9,18 @@ import { SessionsStore, StudySession } from '../sessions/sessions.store';
   templateUrl: './calendar.component.html',
   styleUrl: './calendar.component.css'
 })
-export class CalendarComponent {
+export class CalendarComponent implements OnInit {
   sessions: StudySession[] = [];
   sessionsLoading = true;
   sessionsError: string | null = null;
 
-  constructor(private readonly sessionsStore: SessionsStore) {
-    this.loadSessions();
+  constructor(
+    private readonly sessionsStore: SessionsStore,
+    private readonly changeDetector: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    void this.loadSessions();
   }
 
   private async loadSessions(): Promise<void> {
@@ -27,6 +32,7 @@ export class CalendarComponent {
       this.sessionsError = 'Unable to load today sessions.';
     } finally {
       this.sessionsLoading = false;
+      this.changeDetector.markForCheck();
     }
   }
 

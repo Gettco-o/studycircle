@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { StudyGroup, StudyGroupsStore } from '../study-groups.store';
 
@@ -10,33 +10,50 @@ import { StudyGroup, StudyGroupsStore } from '../study-groups.store';
   templateUrl: './details.component.html',
   styleUrl: './details.component.css'
 })
-export class DetailsComponent {
+export class DetailsComponent implements OnInit {
   group: StudyGroup | null = null;
   recommendationScore = 0;
   joined = false;
   joining = false;
+  loading = true;
+  error: string | null = null;
 
   constructor(
     private readonly route: ActivatedRoute,
-    private readonly groupsStore: StudyGroupsStore
-  ) {
+    private readonly groupsStore: StudyGroupsStore,
+    private readonly changeDetector: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
     void this.loadGroup();
   }
 
   private async loadGroup(): Promise<void> {
     const groupId = this.route.snapshot.paramMap.get('id');
     if (!groupId) {
+      this.loading = false;
       return;
     }
 
-    const found = await this.groupsStore.getGroupById(groupId);
-    if (!found) {
-      return;
-    }
+    this.loading = true;
+    this.error = null;
 
-    this.group = found;
-    this.recommendationScore = await this.groupsStore.getRecommendationScore(found);
-    this.joined = await this.groupsStore.isJoined(groupId);
+    try {
+      const found = await this.groupsStore.getGroupById(groupId);
+      if (!found) {
+        this.group = null;
+        return;
+      }
+
+      this.group = found;
+      this.recommendationScore = await this.groupsStore.getRecommendationScore(found);
+      this.joined = await this.groupsStore.isJoined(groupId);
+    } catch {
+      this.error = 'Unable to load this group.';
+    } finally {
+      this.loading = false;
+      this.changeDetector.markForCheck();
+    }
   }
 
   async join(): Promise<void> {
@@ -52,6 +69,7 @@ export class DetailsComponent {
       this.group = { ...this.group, role: 'member' };
     } finally {
       this.joining = false;
+      this.changeDetector.markForCheck();
     }
   }
 

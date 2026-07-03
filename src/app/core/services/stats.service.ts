@@ -15,7 +15,7 @@ export class StatsService {
   ) {}
 
   async getUserStats(): Promise<UserStats | null> {
-    const userId = this.auth.getUserId();
+    const userId = this.auth.getActiveUserId();
     if (!userId) {
       return null;
     }

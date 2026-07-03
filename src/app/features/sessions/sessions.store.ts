@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../../environments/environment';
-import { Profile, StudySessionRecord } from '../../core/models';
+import { GroupMembership, Profile, StudySessionRecord } from '../../core/models';
 import { AuthService } from '../../core/services/auth.service';
 
 export type StudySession = {
@@ -71,16 +71,25 @@ export class SessionsStore {
       return this.sessionsCache;
     }
 
-    const userId = this.auth.getUserId();
+    const userId = this.auth.getActiveUserId();
     if (!userId) {
       return [];
     }
 
-    const records = await firstValueFrom(
-      this.http.get<StudySessionRecord[]>(`${this.baseUrl}/studySessions`, { params: { userId } })
+    const [records, memberships] = await Promise.all([
+      firstValueFrom(this.http.get<StudySessionRecord[]>(`${this.baseUrl}/studySessions`)),
+      firstValueFrom(this.http.get<GroupMembership[]>(`${this.baseUrl}/groupMemberships`, { params: { userId } }))
+    ]);
+
+    const joinedGroupIds = new Set(memberships.map((membership) => membership.groupId));
+    const relevantRecords = records.filter(
+      (record) =>
+        record.userId === userId ||
+        record.participantIds.includes(userId) ||
+        (!!record.groupId && joinedGroupIds.has(record.groupId))
     );
 
-    this.sessionsCache = await Promise.all(records.map((record) => this.toViewModel(record)));
+    this.sessionsCache = await Promise.all(relevantRecords.map((record) => this.toViewModel(record)));
     return this.sessionsCache;
   }
 

@@ -24,7 +24,7 @@ export class ChatService {
       (a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt)
     );
 
-    const currentUserId = this.auth.getUserId();
+    const currentUserId = this.auth.getActiveUserId();
     const views: ChatMessageView[] = [];
 
     for (const message of sorted) {
@@ -41,7 +41,7 @@ export class ChatService {
   }
 
   async sendMessage(groupId: string, text: string): Promise<ChatMessageView> {
-    const userId = this.auth.getUserId();
+    const userId = this.auth.getActiveUserId();
     if (!userId) {
       throw new Error('Not authenticated');
     }
@@ -55,7 +55,7 @@ export class ChatService {
       })
     );
 
-    const user = this.auth.getCurrentUser();
+    const user = this.auth.getActiveUser();
     return {
       id: message.id,
       sender: user?.fullName?.split(' ')[0] ?? 'You',

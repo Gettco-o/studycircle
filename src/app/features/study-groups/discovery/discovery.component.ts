@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { StudyGroup, StudyGroupsStore } from '../study-groups.store';
@@ -11,36 +11,53 @@ import { StudyGroup, StudyGroupsStore } from '../study-groups.store';
   templateUrl: './discovery.component.html',
   styleUrl: './discovery.component.css'
 })
-export class DiscoveryComponent {
+export class DiscoveryComponent implements OnInit {
   searchTerm = '';
   activeCategory = 'All';
   groups: StudyGroup[] = [];
   joinedGroupIds = new Set<string>();
   recommendationScores = new Map<string, number>();
+  loading = true;
+  error: string | null = null;
 
   readonly categories = ['All', 'Computer Science', 'Marketing', 'Visual Arts'];
 
-  constructor(private readonly groupsStore: StudyGroupsStore) {
+  constructor(
+    private readonly groupsStore: StudyGroupsStore,
+    private readonly changeDetector: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
     void this.loadGroups();
   }
 
   private async loadGroups(): Promise<void> {
-    const [groups, joined] = await Promise.all([
-      this.groupsStore.getAllGroups(),
-      this.groupsStore.getJoinedGroups()
-    ]);
+    this.loading = true;
+    this.error = null;
 
-    this.groups = groups;
-    this.joinedGroupIds = new Set(joined.map((group) => group.id));
+    try {
+      const [groups, joined] = await Promise.all([
+        this.groupsStore.getAllGroups(),
+        this.groupsStore.getJoinedGroups()
+      ]);
 
-    const scores = await Promise.all(
-      groups.map(async (group) => ({
-        id: group.id,
-        score: await this.groupsStore.getRecommendationScore(group)
-      }))
-    );
+      this.groups = groups;
+      this.joinedGroupIds = new Set(joined.map((group) => group.id));
 
-    this.recommendationScores = new Map(scores.map((entry) => [entry.id, entry.score]));
+      const scores = await Promise.all(
+        groups.map(async (group) => ({
+          id: group.id,
+          score: await this.groupsStore.getRecommendationScore(group)
+        }))
+      );
+
+      this.recommendationScores = new Map(scores.map((entry) => [entry.id, entry.score]));
+    } catch {
+      this.error = 'Unable to load study groups.';
+    } finally {
+      this.loading = false;
+      this.changeDetector.markForCheck();
+    }
   }
 
   setCategory(category: string): void {
@@ -50,6 +67,7 @@ export class DiscoveryComponent {
   async join(groupId: string): Promise<void> {
     await this.groupsStore.joinGroup(groupId);
     this.joinedGroupIds.add(groupId);
+    await this.loadGroups();
   }
 
   isJoined(groupId: string): boolean {
