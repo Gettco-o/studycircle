@@ -130,13 +130,15 @@
                 />
               </svg>
             </div>
-            <input
-              id="course"
-              type="text"
-              formControlName="course"
-              placeholder="E.g. Computer Science"
-              [class]="inputClass"
-            />
+            <select id="course" formControlName="course" [class]="selectClass">
+              <option value="">Select Course</option>
+              <option value="Computer Science">Computer Science</option>
+              <option value="Computer Engineering">Computer Engineering</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Data Science">Data Science</option>
+              <option value="Computer Education">Computer Education</option>
+            </select>
           </div>
 
           @if (showError('course')) {
@@ -234,13 +236,14 @@
                 />
               </svg>
             </div>
-            <input
-              id="academicLevel"
-              type="text"
-              formControlName="academicLevel"
-              placeholder="E.g. 2nd year"
-              [class]="inputClass"
-            />
+            <select id="academicLevel" formControlName="academicLevel" [class]="selectClass">
+              <option value="">Select Level</option>
+              <option value="1st year">1st year</option>
+              <option value="2nd year">2nd year</option>
+              <option value="3rd year">3rd year</option>
+              <option value="4th year">4th year</option>
+              <option value="5th year">5th year</option>
+            </select>
           </div>
 
           @if (showError('academicLevel')) {
@@ -358,13 +361,12 @@
                 />
               </svg>
             </div>
-            <input
-              id="preferredStudyTimes"
-              type="text"
-              formControlName="preferredStudyTimes"
-              placeholder="E.g. Evening Study, Weekend Study"
-              [class]="inputClass"
-            />
+            <select id="preferredStudyTimes" formControlName="preferredStudyTimes" [class]="selectClass">
+              <option value="">Select times</option>
+              <option value="Evening study">Evening Study</option>
+              <option value="Weekend study">Weekend Study</option>
+              <option value="Sunday afternoons">Sunday afternoons</option>
+            </select>
           </div>
 
           @if (showError('preferredStudyTimes')) {
@@ -390,13 +392,13 @@
                 />
               </svg>
             </div>
-            <input
-              id="learningStyle"
-              type="text"
-              formControlName="learningStyle"
-              placeholder="E.g. In-person prefeered, Discussion-based"
-              [class]="inputClass"
-            />
+            <select id="learningStyle" formControlName="learningStyle" [class]="selectClass">
+              <option value="">Select style</option>
+              <option value="Visual learner">Visual learner</option>
+              <option value="Discussion Based">Discussion based</option>
+              <option value="Hands-on coding">Hands-on coding</option>
+              <option value="In-person">In-person</option>
+            </select>
           </div>
 
           @if (showError('learningStyle')) {

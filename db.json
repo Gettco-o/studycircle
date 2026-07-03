@@ -34,6 +34,13 @@
       "password": "password123",
       "fullName": "Tolu Adeyemi",
       "createdAt": "2026-07-03T09:09:37.766Z"
+    },
+    {
+      "id": "user-6",
+      "email": "john@web.com",
+      "password": "password123",
+      "fullName": "John Doe",
+      "createdAt": "2026-07-03T10:29:11.504Z"
     }
   ],
   "profiles": [
@@ -106,6 +113,24 @@
       "bio": "I am a comp science student",
       "avatarUrl": "",
       "userId": "user-5"
+    },
+    {
+      "id": "profiles-1783074917499-616",
+      "university": "University of Lagos",
+      "course": "Computer Engineering ",
+      "academicLevel": "4th year",
+      "goals": "Ace my exams",
+      "interests": [
+        "Algorithms",
+        "Programming",
+        "Machine Learning"
+      ],
+      "preferredStudyMode": "Small Groups (3-5)",
+      "preferredStudyTimes": "Evening study",
+      "learningStyle": "In-person",
+      "bio": "I am a computer engineering student",
+      "avatarUrl": "",
+      "userId": "user-6"
     }
   ],
   "universities": [
@@ -362,6 +387,16 @@
     {
       "id": "userStats-1783069847549-918",
       "userId": "user-5",
+      "weeklyStudyHours": 0,
+      "weeklyGoalHours": 20,
+      "streakDays": 0,
+      "studyPartners": 0,
+      "activeGroups": 0,
+      "avgGoalCompletion": 0
+    },
+    {
+      "id": "userStats-1783074917530-878",
+      "userId": "user-6",
       "weeklyStudyHours": 0,
       "weeklyGoalHours": 20,
       "streakDays": 0,
