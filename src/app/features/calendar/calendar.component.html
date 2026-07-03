@@ -1,0 +1,64 @@
+<main class="flex-1 relative px-4 py-6">
+  <div class="absolute left-[72px] top-0 bottom-0 w-px bg-gray-200/70"></div>
+
+  <div *ngIf="sessionsLoading" class="rounded-3xl border border-dashed border-gray-300 bg-white p-5 text-center">
+    <p class="text-sm font-semibold text-gray-500">Loading sessions...</p>
+  </div>
+
+  <div *ngIf="!sessionsLoading && sessionsError" class="rounded-3xl border border-red-100 bg-red-50 p-5 text-center">
+    <p class="text-sm font-semibold text-red-600">{{ sessionsError }}</p>
+  </div>
+
+  <div *ngIf="!sessionsLoading && !sessionsError && sessions.length > 0" class="space-y-6 relative">
+    <div *ngFor="let session of sessions" class="flex gap-4 items-start" [ngClass]="session.status === 'past' ? 'opacity-40' : 'pt-2'">
+      <div class="w-11 text-right pt-2.5 shrink-0 flex items-center justify-end gap-1.5">
+        <span class="text-xs font-bold" [ngClass]="session.status === 'past' ? 'text-gray-400' : 'text-gray-500'">{{ formatTimeLabel(session.startAt) }}</span>
+        <span class="h-2 w-2 rounded-full ring-4 ring-[#f8fafc]" [ngClass]="session.status === 'past' ? 'bg-[#005cb2]/70' : 'bg-purple-500/80'"></span>
+      </div>
+
+      <div
+        class="flex-1 bg-white rounded-r-2xl p-4 space-y-2 relative transition-shadow"
+        [ngClass]="session.status === 'past'
+          ? 'border-l-4 border-[#005cb2] shadow-sm'
+          : 'border-l-4 border-purple-500 shadow-[0_4px_16px_rgba(0,0,0,0.015)] hover:shadow-md'"
+      >
+        <button *ngIf="session.status !== 'past'" class="absolute right-3 top-3 text-gray-400 hover:text-gray-600">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z" />
+          </svg>
+        </button>
+
+        <h3 class="text-sm font-bold text-gray-900 pr-5 tracking-tight">{{ session.title }}</h3>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="rounded-full px-2.5 py-0.5 text-[10px] font-bold" [ngClass]="typeBadgeClass(session)">
+            {{ typeLabel(session) }}
+          </span>
+          <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-[10px] font-bold text-gray-500">{{ formatRange(session) }}</span>
+        </div>
+
+        <p *ngIf="session.location" class="text-xs font-medium text-gray-400 leading-relaxed pt-0.5">{{ session.location }}</p>
+
+        <div *ngIf="session.participants.length > 0" class="flex items-center -space-x-1.5 overflow-hidden">
+          <img
+            *ngFor="let avatar of session.participants"
+            class="inline-block h-5 w-5 rounded-full ring-2 ring-white"
+            [src]="avatar"
+            alt=""
+          />
+          <div
+            *ngIf="session.extraParticipants > 0"
+            class="flex h-5 w-5 items-center justify-center rounded-full bg-gray-100 text-[9px] font-bold text-gray-500 ring-2 ring-white"
+          >
+            +{{ session.extraParticipants }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!sessionsLoading && !sessionsError && sessions.length === 0" class="rounded-3xl border border-dashed border-gray-300 bg-white p-5 text-center">
+    <h4 class="text-sm font-bold text-gray-800">No sessions for today</h4>
+    <p class="mt-1 text-xs text-gray-500">Your schedule will appear here when sessions are available.</p>
+  </div>
+</main>

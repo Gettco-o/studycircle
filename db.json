@@ -1,0 +1,350 @@
+{
+  "users": [
+    {
+      "id": "user-1",
+      "email": "alex@example.com",
+      "password": "password123",
+      "fullName": "Alex Johnson",
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "user-2",
+      "email": "aisha@example.com",
+      "password": "password123",
+      "fullName": "Aisha Bello",
+      "createdAt": "2026-02-01T10:00:00.000Z"
+    },
+    {
+      "id": "user-3",
+      "email": "ravi@example.com",
+      "password": "password123",
+      "fullName": "Ravi Kumar",
+      "createdAt": "2026-02-10T10:00:00.000Z"
+    },
+    {
+      "id": "user-4",
+      "email": "sarah@example.com",
+      "password": "password123",
+      "fullName": "Sarah Okafor",
+      "createdAt": "2026-03-01T10:00:00.000Z"
+    },
+    {
+      "id": "user-5",
+      "email": "tolu@web.com",
+      "password": "password123",
+      "fullName": "Tolu Adeyemi",
+      "createdAt": "2026-07-03T09:09:37.766Z"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "profile-1",
+      "userId": "user-1",
+      "university": "University of Lagos",
+      "course": "Computer Science",
+      "academicLevel": "300 Level",
+      "goals": "Ace Data Structures and Algorithms this semester",
+      "interests": [
+        "Algorithms",
+        "Data Structures",
+        "Programming"
+      ],
+      "preferredStudyMode": "hybrid",
+      "preferredStudyTimes": "Weekdays evenings, Saturday mornings",
+      "learningStyle": "Visual learner, discussion-based",
+      "bio": "CS student focused on algorithms and collaborative problem solving.",
+      "avatarUrl": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80"
+    },
+    {
+      "id": "profile-2",
+      "userId": "user-2",
+      "university": "Covenant University",
+      "course": "Computer Science",
+      "academicLevel": "400 Level",
+      "goals": "Prepare for technical interviews",
+      "interests": [
+        "Algorithms",
+        "Machine Learning"
+      ],
+      "preferredStudyMode": "group",
+      "preferredStudyTimes": "Evenings",
+      "learningStyle": "Discussion-based",
+      "bio": "Final-year CS student passionate about graph algorithms.",
+      "avatarUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80"
+    },
+    {
+      "id": "profile-3",
+      "userId": "user-3",
+      "university": "Obafemi Awolowo University",
+      "course": "Computer Science",
+      "academicLevel": "300 Level",
+      "goals": "Master data structures for exams",
+      "interests": [
+        "Data Structures",
+        "Programming"
+      ],
+      "preferredStudyMode": "partner",
+      "preferredStudyTimes": "Afternoons",
+      "learningStyle": "Hands-on coding",
+      "bio": "Love pair programming and whiteboard sessions.",
+      "avatarUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80"
+    },
+    {
+      "id": "profiles-1783069847509-29",
+      "university": "University of Lagos",
+      "course": "Computer Science",
+      "academicLevel": "2nd year",
+      "goals": "Ace Data structures",
+      "interests": [
+        "CS101",
+        "Data Structures",
+        "Calculus"
+      ],
+      "preferredStudyMode": "Small Groups (3-5)",
+      "preferredStudyTimes": "EVening Study",
+      "learningStyle": "In-person",
+      "bio": "I am a comp science student",
+      "avatarUrl": "",
+      "userId": "user-5"
+    }
+  ],
+  "universities": [
+    {
+      "id": "uni-1",
+      "name": "University of Lagos"
+    },
+    {
+      "id": "uni-2",
+      "name": "Covenant University"
+    },
+    {
+      "id": "uni-3",
+      "name": "Obafemi Awolowo University"
+    },
+    {
+      "id": "uni-4",
+      "name": "University of Nigeria, Nsukka"
+    },
+    {
+      "id": "uni-5",
+      "name": "University of Ilorin"
+    }
+  ],
+  "studyGroups": [
+    {
+      "id": "cs101-study-squad",
+      "name": "CS101 Study Squad",
+      "subject": "Computer Science",
+      "category": "Computer Science",
+      "description": "Interview-focused algorithm drills and collaborative whiteboarding.",
+      "scheduleLabel": "Every Tuesday",
+      "chipPrimary": "Algorithms",
+      "chipSecondary": "In-Person",
+      "icon": "code",
+      "maxMembers": 5,
+      "memberCount": 3
+    },
+    {
+      "id": "masters-marketing-circle",
+      "name": "Master's Marketing Circle",
+      "subject": "Marketing",
+      "category": "Marketing",
+      "description": "Case-study driven sessions focused on brand and growth strategy.",
+      "scheduleLabel": "Virtual",
+      "chipPrimary": "Strategy",
+      "chipSecondary": "Zoom",
+      "icon": "broadcast",
+      "maxMembers": 4,
+      "memberCount": 2
+    },
+    {
+      "id": "python-power-hour",
+      "name": "Python Power Hour",
+      "subject": "Computer Science",
+      "category": "Computer Science",
+      "description": "Daily coding sprints for Python practice and peer debugging.",
+      "scheduleLabel": "Open Group",
+      "chipPrimary": "Daily",
+      "chipSecondary": "Library",
+      "icon": "code",
+      "maxMembers": 12,
+      "memberCount": 8
+    }
+  ],
+  "groupMemberships": [
+    {
+      "id": "gm-1",
+      "userId": "user-1",
+      "groupId": "cs101-study-squad",
+      "role": "member",
+      "joinedAt": "2026-06-01T12:00:00.000Z"
+    },
+    {
+      "id": "gm-2",
+      "userId": "user-2",
+      "groupId": "cs101-study-squad",
+      "role": "member",
+      "joinedAt": "2026-06-02T12:00:00.000Z"
+    },
+    {
+      "id": "gm-3",
+      "userId": "user-3",
+      "groupId": "cs101-study-squad",
+      "role": "member",
+      "joinedAt": "2026-06-03T12:00:00.000Z"
+    },
+    {
+      "id": "gm-4",
+      "userId": "user-2",
+      "groupId": "masters-marketing-circle",
+      "role": "admin",
+      "joinedAt": "2026-05-15T12:00:00.000Z"
+    },
+    {
+      "id": "gm-5",
+      "userId": "user-1",
+      "groupId": "masters-marketing-circle",
+      "role": "member",
+      "joinedAt": "2026-05-20T12:00:00.000Z"
+    },
+    {
+      "id": "groupMemberships-1783069878358-681",
+      "userId": "user-5",
+      "groupId": "cs101-study-squad",
+      "role": "member",
+      "joinedAt": "2026-07-03T09:11:18.348Z"
+    }
+  ],
+  "studySessions": [
+    {
+      "id": "session-cs101-prep",
+      "userId": "user-1",
+      "groupId": "cs101-study-squad",
+      "title": "CS101 Prep",
+      "subtitle": "Algorithms & Data Structures",
+      "type": "virtual",
+      "startAt": "2026-07-03T10:00:00.000Z",
+      "endAt": "2026-07-03T11:30:00.000Z",
+      "location": "",
+      "status": "past",
+      "accent": "blue",
+      "participantIds": [
+        "user-2",
+        "user-3"
+      ],
+      "extraParticipants": 2,
+      "dayBadge": "Today"
+    },
+    {
+      "id": "session-library-sarah",
+      "userId": "user-1",
+      "groupId": null,
+      "title": "Library Session with Sarah",
+      "subtitle": "Focused problem-solving",
+      "type": "in_person",
+      "startAt": "2026-07-03T14:00:00.000Z",
+      "endAt": "2026-07-03T16:00:00.000Z",
+      "location": "Main Campus Library, 3rd Floor Quiet Zone.",
+      "status": "upcoming",
+      "accent": "purple",
+      "participantIds": [
+        "user-4"
+      ],
+      "extraParticipants": 0,
+      "dayBadge": "Today"
+    },
+    {
+      "id": "session-calculus-exam-prep",
+      "userId": "user-1",
+      "groupId": null,
+      "title": "Exam Prep: Calculus",
+      "subtitle": "Derivatives, Integrals, Limits",
+      "type": "solo",
+      "startAt": "2026-07-03T16:30:00.000Z",
+      "endAt": "2026-07-03T18:00:00.000Z",
+      "location": "",
+      "status": "upcoming",
+      "accent": "purple",
+      "participantIds": [],
+      "extraParticipants": 0,
+      "dayBadge": "Today"
+    },
+    {
+      "id": "session-data-structures-advanced",
+      "userId": "user-1",
+      "groupId": "cs101-study-squad",
+      "title": "Data Structures",
+      "subtitle": "Trees & Graphs Advanced",
+      "type": "virtual",
+      "startAt": "2026-07-04T10:00:00.000Z",
+      "endAt": "2026-07-04T11:30:00.000Z",
+      "location": "",
+      "status": "upcoming",
+      "accent": "purple",
+      "participantIds": [
+        "user-2"
+      ],
+      "extraParticipants": 0,
+      "dayBadge": "Tomorrow"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1",
+      "groupId": "cs101-study-squad",
+      "senderId": "user-2",
+      "text": "Can we focus on graph traversal problems today?",
+      "createdAt": "2026-07-03T16:02:00.000Z"
+    },
+    {
+      "id": "msg-2",
+      "groupId": "cs101-study-squad",
+      "senderId": "user-3",
+      "text": "Yes, let's start with BFS then DFS.",
+      "createdAt": "2026-07-03T16:05:00.000Z"
+    },
+    {
+      "id": "msg-3",
+      "groupId": "cs101-study-squad",
+      "senderId": "user-1",
+      "text": "Perfect. I will share my notes in 2 mins.",
+      "createdAt": "2026-07-03T16:06:00.000Z"
+    },
+    {
+      "id": "msg-4",
+      "groupId": "masters-marketing-circle",
+      "senderId": "user-2",
+      "text": "New case study uploaded for next session.",
+      "createdAt": "2026-07-02T09:00:00.000Z"
+    },
+    {
+      "id": "messages-1783070483185-636",
+      "groupId": "cs101-study-squad",
+      "senderId": "user-5",
+      "text": "hey",
+      "createdAt": "2026-07-03T09:21:23.172Z"
+    }
+  ],
+  "userStats": [
+    {
+      "id": "stats-1",
+      "userId": "user-1",
+      "weeklyStudyHours": 12,
+      "weeklyGoalHours": 20,
+      "streakDays": 3,
+      "studyPartners": 15,
+      "activeGroups": 2,
+      "avgGoalCompletion": 88
+    },
+    {
+      "id": "userStats-1783069847549-918",
+      "userId": "user-5",
+      "weeklyStudyHours": 0,
+      "weeklyGoalHours": 20,
+      "streakDays": 0,
+      "studyPartners": 0,
+      "activeGroups": 0,
+      "avgGoalCompletion": 0
+    }
+  ]
+}

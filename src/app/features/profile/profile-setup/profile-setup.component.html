@@ -1,0 +1,33 @@
+<div class="profile-card">
+  <h2>Complete your profile</h2>
+  <p class="subtitle">Set your learning preferences to personalize your StudyCircle experience.</p>
+
+  <form [formGroup]="profileForm" (ngSubmit)="save()" novalidate>
+    <label for="fullName">Full name</label>
+    <input id="fullName" type="text" formControlName="fullName" placeholder="John Doe" />
+    <small class="error" *ngIf="submitted && f.fullName.errors?.['required']">Full name is required.</small>
+    <small class="error" *ngIf="submitted && f.fullName.errors?.['minlength']">Minimum 2 characters.</small>
+
+    <label for="university">University</label>
+    <input id="university" type="text" formControlName="university" placeholder="Your university" />
+    <small class="error" *ngIf="submitted && f.university.errors?.['required']">University is required.</small>
+
+    <label for="course">Course / Major</label>
+    <input id="course" type="text" formControlName="course" placeholder="Computer Science" />
+    <small class="error" *ngIf="submitted && f.course.errors?.['required']">Course is required.</small>
+
+    <label for="goals">Study goals</label>
+    <input id="goals" type="text" formControlName="goals" placeholder="Ace Data Structures this semester" />
+    <small class="error" *ngIf="submitted && f.goals.errors?.['required']">Goals are required.</small>
+
+    <label for="timezone">Timezone</label>
+    <input id="timezone" type="text" formControlName="timezone" placeholder="Africa/Lagos" />
+    <small class="error" *ngIf="submitted && f.timezone.errors?.['required']">Timezone is required.</small>
+
+    <label for="availability">Availability</label>
+    <input id="availability" type="text" formControlName="availability" placeholder="Weekdays 7:00 PM - 9:00 PM" />
+    <small class="error" *ngIf="submitted && f.availability.errors?.['required']">Availability is required.</small>
+
+    <button type="submit">Save & Continue</button>
+  </form>
+</div>

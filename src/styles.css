@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+.nav-icon {
+  @apply flex h-9 w-14 items-center justify-center rounded-full text-[#111827];
+}
+
+/* Active state */
+.active-tab .nav-icon {
+  background-color: #2976C7;
+  color: white;
+}
+
+.active-tab .nav-icon svg {
+  color: white;
+  stroke: white;
+  fill: white;
+}
+
+.active-tab span {
+  color: #2976C7;
+}

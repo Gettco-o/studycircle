@@ -1,0 +1,62 @@
+[
+  {
+    "id": "session-cs101-prep",
+    "title": "CS101 Prep",
+    "subtitle": "Algorithms & Data Structures",
+    "type": "virtual",
+    "startAt": "2026-07-03T10:00:00.000Z",
+    "endAt": "2026-07-03T11:30:00.000Z",
+    "location": "",
+    "status": "past",
+    "accent": "blue",
+    "participants": [
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=40&q=80",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=40&q=80",
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=40&q=80"
+    ],
+    "extraParticipants": 2,
+    "dayBadge": "Today"
+  },
+  {
+    "id": "session-library-sarah",
+    "title": "Library Session with Sarah",
+    "subtitle": "Focused problem-solving",
+    "type": "in_person",
+    "startAt": "2026-07-03T14:00:00.000Z",
+    "endAt": "2026-07-03T16:00:00.000Z",
+    "location": "Main Campus Library, 3rd Floor Quiet Zone.",
+    "status": "upcoming",
+    "accent": "purple",
+    "participants": [],
+    "extraParticipants": 0,
+    "dayBadge": "Today"
+  },
+  {
+    "id": "session-calculus-exam-prep",
+    "title": "Exam Prep: Calculus",
+    "subtitle": "Derivatives, Integrals, Limits",
+    "type": "solo",
+    "startAt": "2026-07-03T16:30:00.000Z",
+    "endAt": "2026-07-03T18:00:00.000Z",
+    "location": "",
+    "status": "upcoming",
+    "accent": "purple",
+    "participants": [],
+    "extraParticipants": 0,
+    "dayBadge": "Today"
+  },
+  {
+    "id": "session-data-structures-advanced",
+    "title": "Data Structures",
+    "subtitle": "Trees & Graphs Advanced",
+    "type": "virtual",
+    "startAt": "2026-07-04T10:00:00.000Z",
+    "endAt": "2026-07-04T11:30:00.000Z",
+    "location": "",
+    "status": "upcoming",
+    "accent": "purple",
+    "participants": [],
+    "extraParticipants": 0,
+    "dayBadge": "Tomorrow"
+  }
+]

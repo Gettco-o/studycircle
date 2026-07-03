@@ -1,0 +1,41 @@
+<section class="space-y-4">
+  <header class="pt-2">
+    <h1 class="text-2xl font-extrabold tracking-tight">Chats</h1>
+    <p class="mt-1 text-sm font-medium text-gray-500">Select a group to open conversation.</p>
+  </header>
+
+  <div *ngIf="loading" class="rounded-3xl border border-gray-100 bg-white p-4 text-sm text-gray-500 shadow-sm">
+    Loading chat groups...
+  </div>
+
+  <div *ngIf="!loading && error" class="rounded-3xl border border-red-100 bg-red-50 p-4 text-sm text-red-600">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && !error && groups.length === 0"
+    class="rounded-3xl border border-dashed border-gray-300 bg-white p-5 text-center">
+    <h3 class="text-sm font-bold text-gray-800">No groups available</h3>
+    <p class="mt-1 text-xs text-gray-500">Join or create groups to start chatting.</p>
+  </div>
+
+  <div *ngIf="!loading && !error && groups.length > 0" class="space-y-3">
+    <a
+      *ngFor="let g of groups"
+      [routerLink]="['/app/study-groups', g.id, 'chat']"
+      class="flex items-center justify-between rounded-3xl border border-gray-100 bg-white p-4 shadow-sm transition hover:border-blue-100"
+    >
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-[#005cb2] text-lg font-bold text-white">
+          {{ g.name.charAt(0) }}
+        </div>
+        <div>
+          <h4 class="font-bold text-[0.975rem]">{{ g.name }}</h4>
+          <p class="mt-0.5 text-xs font-medium text-gray-500">
+            {{ g.lastMessage || g.membersLabel }}
+          </p>
+        </div>
+      </div>
+      <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-[#005cb2]">Open</span>
+    </a>
+  </div>
+</section>

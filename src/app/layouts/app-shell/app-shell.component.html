@@ -1,0 +1,110 @@
+<div
+  class="relative mx-auto flex min-h-screen w-full max-w-md flex-col bg-[#f8fafc] pb-24 font-sans antialiased select-none text-[#111827]">
+
+  <!-- TOP BAR -->
+  <header class="sticky top-0 z-30 flex items-center justify-between bg-[#f8fafc]/90 px-5 py-4 backdrop-blur-md">
+
+    <div class="flex items-center gap-3">
+      <div class="h-10 w-10 overflow-hidden rounded-full border border-gray-200 bg-gray-300">
+        <img [src]="profile?.avatarUrl || 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80'"
+          alt="User profile" class="h-full w-full object-cover" />
+      </div>
+
+      <span class="text-xl font-bold tracking-tight text-[#005cb2]">
+        StudyCircle
+      </span>
+    </div>
+
+    <!-- Notifications / logout trigger -->
+    <button class="relative rounded-full p-1.5 text-gray-700 hover:bg-gray-100 transition-colors" (click)="logout()">
+
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+      </svg>
+    </button>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 px-5 space-y-7">
+    <router-outlet></router-outlet>
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="fixed bottom-0 left-1/2 z-40 flex w-full max-w-md -translate-x-1/2
+         flex-row items-center justify-between
+         border-t border-gray-100/80 bg-white/90 px-2 py-2.5 backdrop-blur-lg
+         flex-nowrap">
+
+    <!-- HOME -->
+    <a routerLink="/app/dashboard" routerLinkActive="active-tab" [routerLinkActiveOptions]="{ exact: true }"
+      class="flex w-1/5 flex-col items-center justify-center gap-1 text-[#111827]">
+
+      <div class="nav-icon">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />
+        </svg>
+      </div>
+
+      <span class="text-[10px] font-bold tracking-tight">Home</span>
+    </a>
+
+    <!-- GROUPS -->
+    <a routerLink="/app/study-groups" routerLinkActive="active-tab"
+      class="flex w-1/5 flex-col items-center justify-center gap-1 text-[#111827]">
+
+      <div class="nav-icon">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M17 20h5v-2a3 3 0 00-5-3.07M17 10a4 4 0 11-8 0 4 4 0 018 0zM8 20H3v-2a3 3 0 015-3.07M8 10a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </div>
+
+      <span class="text-[10px] font-bold tracking-tight">Groups</span>
+    </a>
+
+    <!-- CALENDAR -->
+    <a routerLink="/app/calendar" routerLinkActive="active-tab"
+      class="flex w-1/5 flex-col items-center justify-center gap-1 text-[#111827]">
+
+      <div class="nav-icon">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+      </div>
+
+      <span class="text-[10px] font-bold tracking-tight">Calendar</span>
+    </a>
+
+    <!-- CHAT -->
+    <a routerLink="/app/chat" routerLinkActive="active-tab"
+      class="flex w-1/5 flex-col items-center justify-center gap-1 text-[#111827]">
+
+      <div class="nav-icon">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+        </svg>
+      </div>
+
+      <span class="text-[10px] font-bold tracking-tight">Chat</span>
+    </a>
+
+    <!-- PROFILE -->
+    <a routerLink="/app/profile" routerLinkActive="active-tab"
+      class="flex w-1/5 flex-col items-center justify-center gap-1 text-[#111827]">
+
+      <div class="nav-icon">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+      </div>
+
+      <span class="text-[10px] font-bold tracking-tight">Profile</span>
+    </a>
+
+  </nav>
+</div>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cs101-study-squad",
+    "name": "CS101 Study Squad",
+    "subject": "Computer Science",
+    "membersLabel": "3/5 members",
+    "scheduleLabel": "Every Tuesday",
+    "chipPrimary": "Algorithms",
+    "chipSecondary": "In-Person",
+    "category": "Computer Science",
+    "icon": "code",
+    "badgeClass": "bg-[#1d63b8] text-white shadow-md shadow-blue-600/10",
+    "primaryChipClass": "bg-blue-50 text-[#005cb2]",
+    "buttonVariant": "primary",
+    "description": "Interview-focused algorithm drills and collaborative whiteboarding.",
+    "role": "member"
+  },
+  {
+    "id": "masters-marketing-circle",
+    "name": "Master's Marketing Circle",
+    "subject": "Marketing",
+    "membersLabel": "2/4 members",
+    "scheduleLabel": "Virtual",
+    "chipPrimary": "Strategy",
+    "chipSecondary": "Zoom",
+    "category": "Marketing",
+    "icon": "broadcast",
+    "badgeClass": "bg-[#df9fff] text-[#8e24aa] shadow-md shadow-purple-500/10",
+    "primaryChipClass": "bg-purple-50 text-purple-600",
+    "buttonVariant": "secondary",
+    "description": "Case-study driven sessions focused on brand and growth strategy.",
+    "role": "admin"
+  },
+  {
+    "id": "python-power-hour",
+    "name": "Python Power Hour",
+    "subject": "Computer Science",
+    "membersLabel": "8 members",
+    "scheduleLabel": "Open Group",
+    "chipPrimary": "Daily",
+    "chipSecondary": "Library",
+    "category": "Computer Science",
+    "icon": "code",
+    "badgeClass": "bg-[#a66a00] text-white shadow-md shadow-amber-700/10",
+    "primaryChipClass": "bg-amber-50 text-amber-700",
+    "buttonVariant": "secondary",
+    "description": "Daily coding sprints for Python practice and peer debugging.",
+    "role": "pending"
+  }
+]

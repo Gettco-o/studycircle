@@ -1,0 +1,252 @@
+<div class="pt-2">
+  <h1 class="text-3xl font-extrabold tracking-tight">Hello, {{profile?.fullName!.split(' ')[0]}}!</h1>
+  <p class="mt-1 text-base font-medium text-gray-500">Ready to crush your goals today?</p>
+</div>
+
+<section class="rounded-4xl border border-gray-100 bg-white p-5 shadow-[0_10px_30px_rgba(0,0,0,0.02)]">
+  <div class="flex items-center justify-between">
+    <h2 class="text-lg font-bold tracking-tight">Weekly Progress</h2>
+    <svg class="w-5 h-5 text-[#005cb2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+    </svg>
+  </div>
+
+  <div class="mt-4 flex items-center gap-5">
+    <div class="relative flex h-24 w-24 shrink-0 items-center justify-center">
+      <svg class="h-full w-full -rotate-90" viewBox="0 0 36 36">
+        <circle cx="18" cy="18" r="16" fill="none" stroke="#e2e8f0" stroke-width="3" stroke-dasharray="8 2"></circle>
+        <circle cx="18" cy="18" r="16" fill="none" stroke="#005cb2" stroke-width="3.2" [attr.stroke-dasharray]="progressDashArray + ' 100'"
+          stroke-linecap="round"></circle>
+      </svg>
+      <div class="absolute flex flex-col items-center justify-center text-center">
+        <span class="text-xl font-extrabold leading-none text-[#005cb2]">{{ stats?.weeklyStudyHours ?? 0 }}</span>
+        <span class="mt-1 text-[10px] font-bold text-gray-400">/{{ stats?.weeklyGoalHours ?? 20 }} hrs</span>
+      </div>
+    </div>
+
+    <div class="space-y-2">
+      <p class="text-[0.925rem] font-medium leading-normal text-gray-600">
+        You're on a {{ stats?.streakDays ?? 0 }}-day streak. Keep it up to reach your weekly goal!
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-[#005cb2]">Focus</span>
+        <span class="rounded-full bg-purple-50 px-3 py-1 text-xs font-semibold text-purple-600">Motivation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="grid grid-cols-3 gap-2 text-center">
+  <button class="group flex flex-col items-center space-y-2">
+    <div
+      class="flex h-14 w-14 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition-all group-active:scale-95 group-hover:bg-gray-50">
+      <svg class="w-5 h-5 text-[#005cb2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7a3 3 0 110 6 3 3 0 010-6z" />
+      </svg>
+    </div>
+    <span class="text-xs font-bold text-gray-800 tracking-tight">Find Partner</span>
+  </button>
+
+  <button class="group flex flex-col items-center space-y-2">
+    <div
+      class="flex h-14 w-14 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition-all group-active:scale-95 group-hover:bg-gray-50">
+      <svg class="w-5 h-5 text-[#005cb2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+      </svg>
+    </div>
+    <span class="text-xs font-bold text-gray-800 tracking-tight">Create Group</span>
+  </button>
+
+  <button class="group flex flex-col items-center space-y-2">
+    <div
+      class="flex h-14 w-14 items-center justify-center rounded-full border border-gray-200 bg-white shadow-sm transition-all group-active:scale-95 group-hover:bg-gray-50">
+      <svg class="w-5 h-5 text-[#005cb2]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+          d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h3a3 3 0 013 3v1" />
+      </svg>
+    </div>
+    <span class="text-xs font-bold text-gray-800 tracking-tight">Join Session</span>
+  </button>
+</section>
+
+<section class="space-y-3 mt-4">
+  <div class="flex items-center justify-between">
+    <h2 class="text-lg font-bold tracking-tight">Upcoming Sessions</h2>
+    <a routerLink="/app/calendar" class="text-sm font-semibold text-[#005cb2] hover:underline">View All</a>
+  </div>
+
+  <div *ngIf="sessionsLoading" class="rounded-3xl border border-dashed border-gray-300 bg-white p-5 text-center">
+    <p class="text-sm font-semibold text-gray-500">Loading sessions...</p>
+  </div>
+
+  <div *ngIf="!sessionsLoading && sessionsError" class="rounded-3xl border border-red-100 bg-red-50 p-5 text-center">
+    <p class="text-sm font-semibold text-red-600">{{ sessionsError }}</p>
+  </div>
+
+  <div
+    *ngIf="!sessionsLoading && !sessionsError && upcomingSessions.length > 0"
+    class="flex gap-4 overflow-x-auto pb-3 pr-1 no-scrollbar snap-x"
+  >
+    <div
+      *ngFor="let session of upcomingSessions; let i = index"
+      class="relative w-60 shrink-0 snap-start rounded-[1.8rem] p-5"
+      [ngClass]="isPrimarySessionCard(i) ? 'bg-[#005cb2] text-white shadow-lg shadow-blue-600/10' : 'border border-gray-100 bg-white shadow-sm'"
+    >
+      <div class="flex items-center justify-between">
+        <div
+          class="flex h-10 w-10 items-center justify-center rounded-xl"
+          [ngClass]="isPrimarySessionCard(i) ? 'bg-white/15 text-white' : 'bg-purple-50 text-purple-600'"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path
+              *ngIf="session.type !== 'solo'; else soloIcon"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
+          <ng-template #soloIcon>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+            </svg>
+          </ng-template>
+        </div>
+        <span
+          class="rounded-md px-2 py-1 text-[10px] font-bold uppercase tracking-wide"
+          [ngClass]="isPrimarySessionCard(i) ? 'bg-white/15 text-white' : 'bg-gray-100 text-gray-600'"
+        >
+          {{ session.dayBadge }}
+        </span>
+      </div>
+
+      <div class="mt-6 space-y-1">
+        <h3 class="text-xl font-bold tracking-wide">{{ session.title }}</h3>
+        <p class="text-xs font-medium" [ngClass]="isPrimarySessionCard(i) ? 'text-blue-100/80' : 'text-gray-400'">
+          {{ session.subtitle }}
+        </p>
+      </div>
+
+      <div class="mt-4">
+        <span
+          class="rounded-full px-2.5 py-1 text-[10px] font-bold"
+          [ngClass]="isPrimarySessionCard(i) ? 'bg-white/15 text-white' : 'bg-gray-100 text-gray-600'"
+        >
+          {{ sessionTypeLabel(session) }}
+        </span>
+      </div>
+
+      <div class="mt-5 flex items-center gap-1.5 text-xs font-semibold" [ngClass]="isPrimarySessionCard(i) ? 'text-blue-50' : 'text-gray-500'">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>{{ formatSessionTimeRange(session) }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div
+    *ngIf="!sessionsLoading && !sessionsError && upcomingSessions.length === 0"
+    class="rounded-3xl border border-dashed border-gray-300 bg-white p-5 text-center"
+  >
+    <h4 class="text-sm font-bold text-gray-800">No upcoming sessions</h4>
+    <p class="mt-1 text-xs text-gray-500">Your upcoming study sessions will appear here.</p>
+  </div>
+</section>
+
+<section class="space-y-3">
+  <div class="flex items-center justify-between">
+    <h2 class="text-lg font-bold tracking-tight">My Groups</h2>
+    <a routerLink="/app/study-groups" class="text-sm font-semibold text-[#005cb2] hover:underline">Manage</a>
+  </div>
+
+  <div *ngIf="myGroups.length > 0; else noMyGroups" class="space-y-3">
+    <a
+      *ngFor="let g of myGroups"
+      [routerLink]="['/app/study-groups', g.id]"
+      class="flex items-center justify-between rounded-3xl border border-gray-100 bg-white p-4 shadow-sm transition hover:border-blue-100"
+    >
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-[#005cb2] text-white font-bold text-lg">
+          {{ g.name.charAt(0) }}
+        </div>
+        <div>
+          <h4 class="font-bold text-[0.975rem]">{{ g.name }}</h4>
+          <div class="mt-0.5 flex items-center gap-1.5 text-xs text-gray-500 font-medium">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span>{{ g.membersLabel }}</span>
+          </div>
+        </div>
+      </div>
+      <span class="rounded-full bg-gray-100 px-4 py-2 text-xs font-bold text-gray-600">Open</span>
+    </a>
+  </div>
+
+  <ng-template #noMyGroups>
+    <div class="rounded-3xl border border-dashed border-gray-300 bg-white p-5 text-center">
+      <h4 class="text-sm font-bold text-gray-800">No joined groups yet</h4>
+      <p class="mt-1 text-xs text-gray-500">Join a group from discovery and it will appear here.</p>
+      <a
+        routerLink="/app/study-groups"
+        class="mt-3 inline-flex rounded-full bg-[#005cb2] px-4 py-2 text-xs font-bold text-white"
+      >
+        Discover Groups
+      </a>
+    </div>
+  </ng-template>
+</section>
+
+<section class="space-y-3">
+  <div class="flex items-center justify-between">
+    <h2 class="text-lg font-bold tracking-tight">Recommended Groups</h2>
+    <a routerLink="/app/study-groups" class="text-sm font-semibold text-[#005cb2] hover:underline">Discover More</a>
+  </div>
+
+  <div *ngIf="recommendedLoading" class="rounded-3xl border border-dashed border-gray-300 bg-white p-5 text-center">
+    <p class="text-sm font-semibold text-gray-500">Loading recommendations...</p>
+  </div>
+
+  <div *ngIf="!recommendedLoading && recommendedError" class="rounded-3xl border border-red-100 bg-red-50 p-5 text-center">
+    <p class="text-sm font-semibold text-red-600">{{ recommendedError }}</p>
+  </div>
+
+  <div *ngIf="!recommendedLoading && !recommendedError && recommendedGroups.length > 0" class="space-y-3">
+    <div
+      *ngFor="let g of recommendedGroups"
+      class="flex items-center justify-between rounded-3xl border border-gray-100 bg-white p-4 shadow-sm"
+    >
+      <a [routerLink]="['/app/study-groups', g.id]" class="flex items-center gap-3.5 min-w-0">
+        <div
+          class="flex h-12 w-12 items-center justify-center rounded-full text-white font-bold text-lg"
+          [ngClass]="g.buttonVariant === 'primary' ? 'bg-[#005cb2]' : 'bg-amber-500'"
+        >
+          {{ g.name.charAt(0) }}
+        </div>
+        <div class="min-w-0">
+          <h4 class="font-bold text-[0.975rem] truncate">{{ g.name }}</h4>
+          <div class="mt-0.5 flex items-center gap-1.5 text-xs text-gray-500 font-medium">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            <span>{{ g.membersLabel }}</span>
+          </div>
+        </div>
+      </a>
+
+      <button
+        (click)="joinRecommendedGroup(g.id)"
+        class="rounded-full bg-purple-100 px-4 py-2 text-xs font-bold text-purple-600 transition-colors hover:bg-purple-200"
+      >
+        Join
+      </button>
+    </div>
+  </div>
+
+  <div
+    *ngIf="!recommendedLoading && !recommendedError && recommendedGroups.length === 0"
+    class="rounded-3xl border border-dashed border-gray-300 bg-white p-5 text-center"
+  >
+    <h4 class="text-sm font-bold text-gray-800">No recommendations right now</h4>
+    <p class="mt-1 text-xs text-gray-500">Join or explore more groups to improve recommendations.</p>
+  </div>
+</section>
