@@ -41,6 +41,13 @@
       "password": "password123",
       "fullName": "John Doe",
       "createdAt": "2026-07-03T10:29:11.504Z"
+    },
+    {
+      "id": "user-7",
+      "email": "tom@web.com",
+      "password": "password",
+      "fullName": "Tom Holland",
+      "createdAt": "2026-07-03T14:32:10.261Z"
     }
   ],
   "profiles": [
@@ -252,6 +259,13 @@
       "groupId": "python-power-hour",
       "role": "member",
       "joinedAt": "2026-07-03T10:11:20.638Z"
+    },
+    {
+      "id": "groupMemberships-1783089832997-759",
+      "userId": "user-6",
+      "groupId": "cs101-study-squad",
+      "role": "member",
+      "joinedAt": "2026-07-03T14:43:52.991Z"
     }
   ],
   "studySessions": [
@@ -332,46 +346,18 @@
   ],
   "messages": [
     {
-      "id": "msg-1",
-      "groupId": "cs101-study-squad",
-      "senderId": "user-2",
-      "text": "Can we focus on graph traversal problems today?",
-      "createdAt": "2026-07-03T16:02:00.000Z"
-    },
-    {
-      "id": "msg-2",
-      "groupId": "cs101-study-squad",
-      "senderId": "user-3",
-      "text": "Yes, let's start with BFS then DFS.",
-      "createdAt": "2026-07-03T16:05:00.000Z"
-    },
-    {
-      "id": "msg-3",
-      "groupId": "cs101-study-squad",
-      "senderId": "user-1",
-      "text": "Perfect. I will share my notes in 2 mins.",
-      "createdAt": "2026-07-03T16:06:00.000Z"
-    },
-    {
-      "id": "msg-4",
-      "groupId": "masters-marketing-circle",
-      "senderId": "user-2",
-      "text": "New case study uploaded for next session.",
-      "createdAt": "2026-07-02T09:00:00.000Z"
-    },
-    {
-      "id": "messages-1783070483185-636",
+      "id": "messages-1783088930252-486",
       "groupId": "cs101-study-squad",
       "senderId": "user-5",
-      "text": "hey",
-      "createdAt": "2026-07-03T09:21:23.172Z"
+      "text": "Hello there",
+      "createdAt": "2026-07-03T14:28:50.235Z"
     },
     {
-      "id": "messages-1783074269988-625",
+      "id": "messages-1783089911697-144",
       "groupId": "cs101-study-squad",
-      "senderId": "user-5",
-      "text": "ok",
-      "createdAt": "2026-07-03T10:24:29.979Z"
+      "senderId": "user-6",
+      "text": "Hi, we should meet by 4pm today for our quiz",
+      "createdAt": "2026-07-03T14:45:11.684Z"
     }
   ],
   "userStats": [
